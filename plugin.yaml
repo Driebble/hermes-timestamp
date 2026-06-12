@@ -1,0 +1,6 @@
+name: hermes-timestamp
+version: 1.0.0
+description: Prepend live [MM/DD HH:MM] timestamp to user messages in gateway mode
+author: Drie
+provides_hooks:
+  - pre_gateway_dispatch
