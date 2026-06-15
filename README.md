@@ -2,24 +2,26 @@
 
 A [Hermes Agent](https://hermes-agent.nousresearch.com) plugin that prepends live timestamps to user messages.
 
-## What it does
+## Features
 
-Prepends `[MM/DD HH:MM]` to every user message at the gateway level before the LLM processes it. Timestamps are baked into the session history, making them searchable via `session_search` and `lcm_grep` — useful for finding messages by time.
+- **Live timestamps** — prepends `[MM/DD HH:MM]` to every user message at the gateway level
+- **Searchable history** — timestamps are baked into session history, making them findable via `session_search` and `lcm_grep`
+- **Unobtrusive** — only touches user messages; bot messages and slash commands pass through unchanged
+- **Customizable** — override format and timezone via `config.yaml`
 
 ## Installation
 
-1. Copy `hermes-timestamp/` into your Hermes plugins directory:
-   - Default profile: `~/.hermes/plugins/hermes-timestamp/`
-   - Named profile: `~/.hermes/profiles/<profile>/plugins/hermes-timestamp/`
-
-2. Enable in `config.yaml`:
+1. Clone the plugin into your Hermes plugins directory:
+   ```bash
+   git clone https://github.com/Driebble/hermes-timestamp.git ~/.hermes/plugins/hermes-timestamp
+   ```
+2. Enable this plugin by adding it to your `config.yaml`:
    ```yaml
    plugins:
      enabled:
        - hermes-timestamp
    ```
-
-3. Restart the gateway.
+3. Restart your Hermes gateway process.
 
 ## Configuration
 
@@ -40,7 +42,7 @@ plugins:
 | Slash command (`/...`) | Passes through unchanged |
 | Bot message | Passes through unchanged |
 
-## Searching by time
+## Searching by Time
 
 Because timestamps are stored in messages, you can search:
 
